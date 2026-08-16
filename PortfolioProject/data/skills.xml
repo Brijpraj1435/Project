@@ -1,0 +1,18 @@
+<Skills>
+  <Skill>
+    <Name>.NET Core</Name>
+    <Level>Expert</Level>
+  </Skill>
+  <Skill>
+    <Name>JavaScript</Name>
+    <Level>Advanced</Level>
+  </Skill>
+  <Skill>
+    <Name>SQL Server</Name>
+    <Level>Advanced</Level>
+  </Skill>
+  <Skill>
+    <Name>Azure Cloud</Name>
+    <Level>Intermediate</Level>
+  </Skill>
+</Skills>

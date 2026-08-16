@@ -1,0 +1,12 @@
+<Blog>
+  <Post>
+    <Title>Building Scalable Web Apps</Title>
+    <Date>2024-05-10</Date>
+    <Content>Discussing strategies for designing scalable applications using cloud-native technologies.</Content>
+  </Post>
+  <Post>
+    <Title>Why Full Stack Developers Are in Demand</Title>
+    <Date>2024-07-22</Date>
+    <Content>Exploring the versatility and career opportunities for full stack engineers.</Content>
+  </Post>
+</Blog>

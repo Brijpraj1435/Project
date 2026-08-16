@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header> ...navigation... </header>
+  <main id="contactContent"></main>
+
+  <script>
+    async function loadContact() {
+      const response = await fetch("../data/contact.xml");
+      const text = await response.text();
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+
+      document.getElementById("contactContent").innerHTML = `
+        <p><strong>Email:</strong> ${xml.querySelector("Email").textContent}</p>
+        <p><strong>Phone:</strong> ${xml.querySelector("Phone").textContent}</p>
+        <p>${xml.querySelector("Message").textContent}</p>
+      `;
+    }
+    loadContact();
+  </script>
+</body>
+</html>

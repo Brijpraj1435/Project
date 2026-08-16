@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skills</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header> ...navigation... </header>
+  <main id="skillsContent"></main>
+
+  <script>
+    async function loadSkills() {
+      const response = await fetch("../data/skills.xml");
+      const text = await response.text();
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+
+      let html = "<ul>";
+      xml.querySelectorAll("Skill").forEach(skill => {
+        html += `<li>${skill.querySelector("Name").textContent} - ${skill.querySelector("Level").textContent}</li>`;
+      });
+      html += "</ul>";
+      document.getElementById("skillsContent").innerHTML = html;
+    }
+    loadSkills();
+  </script>
+</body>
+</html>

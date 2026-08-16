@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header> ...navigation... </header>
+  <main id="projectsContent"></main>
+
+  <script>
+    async function loadProjects() {
+      const response = await fetch("../data/projects.xml");
+      const text = await response.text();
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+
+      let html = "";
+      xml.querySelectorAll("Project").forEach(project => {
+        html += `<h2>${project.querySelector("Title").textContent}</h2>
+                 <p><strong>Tech Stack:</strong> ${project.querySelector("TechStack").textContent}</p>
+                 <p>${project.querySelector("Description").textContent}</p>`;
+      });
+      document.getElementById("projectsContent").innerHTML = html;
+    }
+    loadProjects();
+  </script>
+</body>
+</html>

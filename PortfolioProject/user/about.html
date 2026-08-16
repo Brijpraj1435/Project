@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header> ...navigation... </header>
+  <main id="aboutContent"></main>
+
+  <script>
+    async function loadAbout() {
+      const response = await fetch("../data/about.xml");
+      const text = await response.text();
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+
+      document.getElementById("aboutContent").innerHTML = `
+        <h1>${xml.querySelector("Name").textContent}</h1>
+        <h2>${xml.querySelector("Title").textContent}</h2>
+        <p>${xml.querySelector("Summary").textContent}</p>
+      `;
+    }
+    loadAbout();
+  </script>
+</body>
+</html>

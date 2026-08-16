@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Experience</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header> ...navigation... </header>
+  <main id="expContent"></main>
+
+  <script>
+    async function loadExperience() {
+      const response = await fetch("../data/experience.xml");
+      const text = await response.text();
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+
+      let html = "";
+      xml.querySelectorAll("Job").forEach(job => {
+        html += `<h2>${job.querySelector("Company").textContent}</h2>
+                 <h3>${job.querySelector("Role").textContent} (${job.querySelector("Duration").textContent})</h3>
+                 <p>${job.querySelector("Description").textContent}</p>`;
+      });
+      document.getElementById("expContent").innerHTML = html;
+    }
+    loadExperience();
+  </script>
+</body>
+</html>

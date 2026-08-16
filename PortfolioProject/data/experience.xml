@@ -1,0 +1,14 @@
+<Experience>
+  <Job>
+    <Company>ABC Tech</Company>
+    <Role>Senior Software Engineer</Role>
+    <Duration>2020 - Present</Duration>
+    <Description>Leading full-stack projects using modern frameworks and cloud services.</Description>
+  </Job>
+  <Job>
+    <Company>XYZ Solutions</Company>
+    <Role>Software Engineer</Role>
+    <Duration>2016 - 2020</Duration>
+    <Description>Developed enterprise applications and APIs for global clients.</Description>
+  </Job>
+</Experience>

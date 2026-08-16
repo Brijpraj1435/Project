@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Certifications</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header> ...navigation... </header>
+  <main id="certContent"></main>
+
+  <script>
+    async function loadCertifications() {
+      const response = await fetch("../data/certifications.xml");
+      const text = await response.text();
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+
+      let html = "";
+      xml.querySelectorAll("Certification").forEach(cert => {
+        html += `<h2>${cert.querySelector("Title").textContent}</h2>
+                 <p><strong>Issuer:</strong> ${cert.querySelector("Issuer").textContent}</p>
+                 <p><strong>Date:</strong> ${cert.querySelector("Date").textContent}</p>`;
+      });
+      document.getElementById("certContent").innerHTML = html;
+    }
+    loadCertifications();
+  </script>
+</body>
+</html>

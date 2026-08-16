@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <header>
+    <h1>Portfolio Admin Dashboard</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#about" onclick="showTab('about')">About</a></li>
+      <li><a href="#experience" onclick="showTab('experience')">Experience</a></li>
+      <li><a href="#projects" onclick="showTab('projects')">Projects</a></li>
+      <li><a href="#skills" onclick="showTab('skills')">Skills</a></li>
+      <li><a href="#certifications" onclick="showTab('certifications')">Certifications</a></li>
+      <li><a href="#blog" onclick="showTab('blog')">Blog</a></li>
+      <li><a href="#contact" onclick="showTab('contact')">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- About -->
+    <section id="about" class="tab">
+      <h2>Manage About</h2>
+      <form onsubmit="saveXML('about.xml', this); return false;">
+        <label>Name:</label><input type="text" name="name"><br>
+        <label>Title:</label><input type="text" name="title"><br>
+        <label>Summary:</label><textarea name="summary"></textarea><br>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="tab" style="display:none;">
+      <h2>Manage Experience</h2>
+      <form onsubmit="saveXML('experience.xml', this); return false;">
+        <label>Company:</label><input type="text" name="company"><br>
+        <label>Role:</label><input type="text" name="role"><br>
+        <label>Duration:</label><input type="text" name="duration"><br>
+        <label>Description:</label><textarea name="description"></textarea><br>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="tab" style="display:none;">
+      <h2>Manage Projects</h2>
+      <form onsubmit="saveXML('projects.xml', this); return false;">
+        <label>Title:</label><input type="text" name="title"><br>
+        <label>Tech Stack:</label><input type="text" name="techstack"><br>
+        <label>Description:</label><textarea name="description"></textarea><br>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="tab" style="display:none;">
+      <h2>Manage Skills</h2>
+      <form onsubmit="saveXML('skills.xml', this); return false;">
+        <label>Skill Name:</label><input type="text" name="skill"><br>
+        <label>Level:</label><input type="text" name="level"><br>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="tab" style="display:none;">
+      <h2>Manage Certifications</h2>
+      <form onsubmit="saveXML('certifications.xml', this); return false;">
+        <label>Certification:</label><input type="text" name="certification"><br>
+        <label>Issuer:</label><input type="text" name="issuer"><br>
+        <label>Date:</label><input type="text" name="date"><br>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="tab" style="display:none;">
+      <h2>Manage Blog</h2>
+      <form onsubmit="saveXML('blog.xml', this); return false;">
+        <label>Title:</label><input type="text" name="title"><br>
+        <label>Date:</label><input type="text" name="date"><br>
+        <label>Content:</label><textarea name="content"></textarea><br>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="tab" style="display:none;">
+      <h2>Manage Contact</h2>
+      <form onsubmit="saveXML('contact.xml', this); return false;">
+        <label>Email:</label><input type="email" name="email"><br>
+        <label>Phone:</label><input type="text" name="phone"><br>
+        <label>Message:</label><textarea name="message"></textarea><br>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab').forEach(tab => tab.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+    }
+
+    function saveXML(fileName, form) {
+      const data = {};
+      Array.from(form.elements).forEach(el => {
+        if (el.name) data[el.name] = el.value;
+      });
+      console.log("Saving to " + fileName, data);
+      // In a real setup, send this data via AJAX to a backend that writes XML
+    }
+  </script>
+</body>
+</html>

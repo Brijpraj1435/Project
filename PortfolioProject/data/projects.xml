@@ -1,0 +1,12 @@
+<Projects>
+  <Project>
+    <Title>Portfolio Management System</Title>
+    <TechStack>HTML, CSS, JavaScript</TechStack>
+    <Description>Built a secure portfolio management tool with admin dashboard.</Description>
+  </Project>
+  <Project>
+    <Title>E-Commerce Platform</Title>
+    <TechStack>React, Node.js, MongoDB</TechStack>
+    <Description>Developed a scalable online store with payment integration.</Description>
+  </Project>
+</Projects>
